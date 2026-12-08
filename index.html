@@ -214,6 +214,13 @@ p{margin:0 0 12px}
 .tg.on{background:var(--ink)}
 .tg.on::after{left:15px;background:var(--y)}
 .path{font-size:12px;color:var(--mute);margin-bottom:4px}
+.sets{margin-top:22px;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.sets h3{margin-bottom:8px}
+.sets dl{margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 24px}
+.sets dl div{border-top:1px solid var(--line);padding-top:8px}
+.sets dt{font-weight:500;font-size:15px}
+.sets dd{margin:2px 0 0;font-size:14px;color:var(--mute)}
+@media(max-width:700px){.sets dl{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:980px){.setup{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:520px){.setup{grid-template-columns:minmax(0,1fr)}}
 </style>
@@ -225,13 +232,23 @@ p{margin:0 0 12px}
     <div class="tx"><span class="who">管理員</span><h3>1 組織開啟</h3><p>打開「Chat and Cowork unified」，再到 Claude Desktop 區塊打開 Computer use。Team 方案打開後全組織都能用。</p></div></div>
   <div class="st"><div class="pic"><div class="mini" style="text-align:center"><div style="font-size:28px;font-weight:700;line-height:1">↻</div><div style="margin-top:6px">Claude Desktop<br><b>已是最新版本</b></div></div></div>
     <div class="tx"><span class="who">每位同仁</span><h3>2 更新 Desktop</h3><p>到 claude.com/download 下載或更新。需要 macOS 14 以上或 Windows。</p></div></div>
-  <div class="st"><div class="pic"><div class="mini"><div class="path">設定 › Capabilities</div><div class="row">Enable computer use<span class="tg on"></span></div><div class="row" style="color:var(--mute)">沒看到？改到 System › This computer</div></div></div>
-    <div class="tx"><span class="who">每位同仁</span><h3>3 打開開關</h3><p>在 Desktop 的設定裡打開 Enable computer use。每台電腦、每個帳號要各開一次。</p></div></div>
+  <div class="st"><div class="pic"><div class="mini"><div class="path">設定 › Capabilities › Computer use</div><div class="row">Enable computer use<span class="tg on"></span></div><div class="row">Unhide apps when Claude finishes<span class="tg on"></span></div><div class="row" style="color:var(--mute)">沒看到？改到 System › This computer</div></div></div>
+    <div class="tx"><span class="who">每位同仁</span><h3>3 打開開關</h3><p>到 Desktop 設定 › Capabilities 的 Computer use 區塊，打開 Enable computer use。部分版本放在 System › This computer。每台電腦、每個帳號要各開一次。</p></div></div>
   <div class="st"><div class="pic"><div class="mini"><div class="path">系統設定 › 隱私權與安全性</div><div class="row">Accessibility：Claude<span class="tg on"></span></div><div class="row">Screen &amp; System Audio Recording：Claude<span class="tg on"></span></div></div></div>
     <div class="tx"><span class="who">Mac 使用者</span><h3>4 給系統權限</h3><p>Mac 要在「隱私權與安全性」允許 Claude 使用 Accessibility（輔助使用）和 Screen &amp; System Audio Recording（螢幕與系統錄音）。Windows 不用這步。</p></div></div>
 </div>
+<div class="sets">
+<h3>同一頁還有這些設定</h3>
+<dl>
+  <div><dt>Denied apps › Add app</dt><dd>加進來的 App，Claude 的存取要求一律自動拒絕。它仍可能透過其他允許的 App 間接影響這些 App。</dd></div>
+  <div><dt>Unhide apps when Claude finishes</dt><dd>Claude 全螢幕操作時會隱藏其他 App，開著這項，結束後自動還原。</dd></div>
+  <div><dt>Where Claude works › Only on this computer</dt><dd>開著時，Claude Desktop 關掉或電腦休眠，工作就會停止。</dd></div>
+  <div><dt>Preferred browser</dt><dd>Claude 上網時用的瀏覽器，例如 Chrome（Claude in Chrome）。網頁操作走這裡，不走螢幕操作。</dd></div>
+  <div><dt>Advanced › Chat and Cowork unified</dt><dd>顯示 On，代表你用的是新版介面，可以使用電腦使用。</dd></div>
+</dl>
+</div>
 <p style="margin-top:16px;font-size:15px"><span class="tag">說明</span> 設定名稱照官方英文介面列出，中文介面的字樣可能不同。</p>
-<p style="margin-top:8px;font-size:15px"><span class="tag">注意</span> 要在新版介面使用：輸入框下方沒有「Chat／Cowork」切換的就是新版。從舊的「Cowork」選項開的任務不支援電腦使用。</p>
+<p style="margin-top:8px;font-size:15px"><span class="tag">注意</span> 要在新版介面使用：輸入框下方沒有「Chat／Cowork」切換的就是新版。從舊的「Cowork」選項開的任務不支援電腦使用。也可以到設定 › Capabilities 最下方的 Advanced，看 Chat and Cowork unified 是否為 On。</p>
 </div></section>
 
 <style>
@@ -296,7 +313,7 @@ kbd{font:13px "Hanken Grotesk",sans-serif;border:1px solid var(--line);border-bo
   <div class="tr full"><div class="lv"><span class="f"></span><span class="f"></span><span class="f"></span></div><h3>完整操作</h3><p class="can">看、點、輸入都可以</p><p class="ex">不屬於其他三類的大部分 App，例如 Word、Excel、PowerPoint</p></div>
   <div class="tr"><div class="lv"><span class="f"></span><span class="f"></span><span></span></div><h3>可點、不能打字</h3><p class="can">能點選和捲動，不能輸入</p><p class="ex">終端機、程式編輯器（如 VS Code）。點擊仍可能執行程式，要留意。</p></div>
   <div class="tr"><div class="lv"><span class="f"></span><span></span><span></span></div><h3>只能看</h3><p class="can">只截圖讀內容，不點不打字</p><p class="ex">瀏覽器，以及多數投資、交易、加密貨幣 App。網頁請改用 Claude in Chrome。</p></div>
-  <div class="tr"><div class="lv"><span></span><span></span><span></span></div><h3>預設封鎖</h3><p class="can">完全不能使用</p><p class="ex">部分音樂、影音串流、電子書 App。你也可以自己把 App 加進封鎖清單。</p></div>
+  <div class="tr"><div class="lv"><span></span><span></span><span></span></div><h3>預設封鎖</h3><p class="can">完全不能使用</p><p class="ex">部分音樂、影音串流、電子書 App。你也可以到設定 › Capabilities › Denied apps 自己加。</p></div>
 </div>
 <p style="margin-top:14px;font-size:15px;color:var(--mute)">實際分級以 Claude Desktop 跳出的權限說明為準。Team 方案的 Claude Code 也能用電腦使用：Mac 終端機需 Claude Code 2.1.336 以上，或用 Claude Desktop 的 Code 分頁（18.33141.0 以上，Mac、Windows 都可以）。</p>
 </div></section>
@@ -444,7 +461,7 @@ kbd{font:13px "Hanken Grotesk",sans-serif;border:1px solid var(--line);border-bo
     <li>第一次先交辦小任務，在旁邊看它怎麼做</li>
     <li>寄信、送出表單前，它會先跟你確認，看清楚再回答；覆蓋、刪除檔案這類動作，請在指令裡寫明「先問我」</li>
     <li>方向不對就按停止，或按 <kbd>Esc</kbd></li>
-    <li>不想讓它碰的 App，加進封鎖清單</li>
+    <li>不想讓它碰的 App，到設定 › Capabilities › Denied apps 加進去</li>
   </ul></div>
   <div class="sl"><div class="tape"></div><h3>建議不要交給它</h3><ul>
     <li>正式環境、正式資料庫；要測試請用測試環境和測試帳號</li>
@@ -468,7 +485,7 @@ kbd{font:13px "Hanken Grotesk",sans-serif;border:1px solid var(--line);border-bo
 <section class="band" id="faq"><div class="in">
 <h2>常見問題</h2>
 <div class="faq">
-  <details open><summary>設定裡找不到 Enable computer use？</summary><p>先確認 Desktop 是最新版，再看 Settings › System › This computer。都沒有的話，可能是組織還沒開放（官方是分批上線），請找管理員確認。</p></details>
+  <details open><summary>設定裡找不到 Enable computer use？</summary><p>先確認 Desktop 是最新版。開關在 Settings › Capabilities 的 Computer use 區塊，部分版本放在 Settings › System › This computer。都沒有的話，可能是組織還沒開放（官方是分批上線），請找管理員確認。</p></details>
   <details open><summary>為什麼這麼慢？</summary><p>螢幕操作每一步都要截圖、判斷、再動手，本來就比連接器和直接讀檔慢。能用其他方式的，Claude 會優先用其他方式。</p></details>
   <details><summary>可以用網頁版或手機交辦嗎？</summary><p>可以下指令，但實際動手的是開著 Claude Desktop 的那台電腦，而且組織要打開 Computer access 設定。</p></details>
   <details><summary>做到一半失敗了怎麼辦？</summary><p>複雜的多步驟工作偶爾要重試。把大任務拆成幾個小步驟，每步完成先確認，成功率會高很多。</p></details>
@@ -476,7 +493,7 @@ kbd{font:13px "Hanken Grotesk",sans-serif;border:1px solid var(--line);border-bo
   <details><summary>內部系統可以讓它操作嗎？</summary><p>只要畫面出現在你的電腦上，Claude 就看得到，而且不限於已連接的資料夾。官方建議不要授權政府、銀行、醫療等敏感 App；客戶或正式環境的系統，也建議不要。真的有需要，先跟主管討論。</p></details>
 </div>
 <div class="src">
-<p style="margin:0 0 4px">內容依 2026 年 12 月 7 日的官方說明整理。電腦使用在 Team 方案還是 beta，設定位置、限制可能會變動。</p>
+<p style="margin:0 0 4px">內容依 2026 年 12 月 7 日的官方說明整理，設定畫面對照 12 月 8 日的 Windows 版 Claude Desktop。電腦使用在 Team 方案還是 beta，設定位置、限制可能會變動。</p>
 資料來源：<a href="https://support.claude.com/en/articles/18483812-set-up-computer-use-for-team-and-enterprise-plans">Set up computer use for Team and Enterprise plans</a>、<a href="https://support.claude.com/en/articles/14128542-let-claude-use-your-computer-in-cowork">Let Claude use your computer</a>、<a href="https://claude.com/changelog/computer-use-beta-team-enterprise">Computer use in beta for Team and Enterprise</a>
 </div>
 </div></section>
