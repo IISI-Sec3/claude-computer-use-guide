@@ -28,7 +28,6 @@ p{margin:0 0 12px}
 .lead{font-size:17px;color:var(--mute);max-width:68ch}
 .tag{display:inline-block;font-size:13px;padding:1px 8px;border-radius:4px;background:var(--plane);white-space:nowrap}
 .y{background:var(--y);color:var(--yi)}
-.scroll{overflow-x:auto}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -42,7 +41,7 @@ p{margin:0 0 12px}
 @media(max-width:900px){.nav{position:static}}
 </style>
 <nav class="nav"><div class="in">
-<a href="#what">是什麼</a><a href="#why">益處</a><a href="#when">什麼時候用</a><a href="#setup">開始前準備</a><a href="#first">第一次使用</a><a href="#tiers">App 權限分級</a><a href="#cases">五個實例</a><a href="#script">測試腳本</a><a href="#prompt">指令怎麼寫</a><a href="#safe">安全守則</a><a href="#faq">常見問題</a>
+<a href="#what">是什麼</a><a href="#why">益處</a><a href="#when">什麼時候用</a><a href="#setup">開始前準備</a><a href="#first">第一次使用</a><a href="#tiers">App 權限分級</a><a href="#safe">安全守則</a><a href="#prompt">指令怎麼寫</a><a href="#cases">五個實例</a><a href="#script">進階：測試腳本</a><a href="#faq">常見問題</a>
 </div></nav>
 
 <style>
@@ -79,8 +78,8 @@ p{margin:0 0 12px}
 </style>
 <header class="band hero" id="what"><div class="in">
 <h1>讓 Claude 看著螢幕，幫你操作電腦</h1>
-<p class="lead">電腦使用（Computer use）就是讓 Claude 透過 Claude Desktop 看你的螢幕，像人一樣點選、輸入、切換視窗，把桌面 App 裡的工作做完。你交代目標，它一步步做，重要動作前會停下來問你。</p>
-<div class="meta"><span class="tag">Team 方案 beta</span><span class="tag">管理員開啟後全組織適用</span><span class="tag">macOS 14 以上／Windows</span><span class="tag y">黃色＝Claude 正在動手的地方</span></div>
+<p class="lead">電腦使用（Computer use）就是讓 Claude 透過 Claude Desktop 看你的螢幕，像人一樣點選、輸入、切換視窗，把桌面 App 裡的工作做完。你交代目標，它一步步做；指令沒說清楚的重要動作，它會先停下來問你。</p>
+<div class="meta"><span class="tag">Team 方案（beta）</span><span class="tag">管理員開啟後全組織適用</span><span class="tag">macOS 14 以上／Windows</span><span class="tag y">黃色＝Claude 正在動手的地方</span></div>
 
 <div class="desk" role="img" aria-label="示意圖：左邊是 Claude 對話視窗，右邊是 Excel 視窗，Claude 正在把數字填進彙整表">
   <div class="wn">
@@ -148,7 +147,7 @@ p{margin:0 0 12px}
   <div><b>桌面軟體也能自動化</b><p>公司 Word／PowerPoint 範本、QGIS、手機模擬器，這些沒有連接器的工具都能交辦。</p></div>
   <div><b>重複點選交給它</b><p>套樣式、逐頁檢查、匯出、另存新檔這類一直點的工作，交代一次就好。</p></div>
   <div><b>跨 App 一次做完</b><p>從 Excel 抄數字到 Word、再轉 PDF，不用自己在視窗間來回切換。</p></div>
-  <div><b>人不用一直盯著</b><p>macOS 15 以上預設在背景視窗作業；不在電腦前，也能從手機交辦給公司電腦。</p></div>
+  <div><b>不用全程自己操作</b><p>macOS 15 以上預設在背景視窗作業，你可以做別的事，但人要在座位上、隨時能喊停。也能從手機交辦給公司電腦。</p></div>
 </div>
 </div>
 <div>
@@ -183,18 +182,20 @@ p{margin:0 0 12px}
 @media(max-width:600px){.q{grid-template-columns:minmax(0,1fr)}.q .arw{width:2px;height:16px;margin-left:28px}.q .arw::after{right:auto;left:-5px;top:auto;bottom:-1px;border:6px solid transparent;border-top:8px solid var(--ink);border-bottom:0}}
 </style>
 <section class="band" id="when"><div class="in">
-<h2>什麼時候用：由上往下問四個問題</h2>
-<p class="lead">前三題只要答「是」，就有更快的做法。四題都答「否」，才輪到電腦使用。</p>
+<h2>什麼時候用：由上往下問五個問題</h2>
+<p class="lead">前四題只要答「是」，就有更快、更穩的做法。都答「否」，才輪到電腦使用。</p>
 <div class="flow">
   <div class="q"><div class="ask"><span class="lab">問題 1</span>這個工具有連接器嗎？</div><div class="arw"></div><div class="ans"><b>是 → 用連接器</b><small>例：查 Gmail、整理 Drive、建 ClickUp 任務</small></div></div>
   <div class="down"><span>否</span></div>
   <div class="q"><div class="ask"><span class="lab">問題 2</span>要操作的是網頁嗎？</div><div class="arw"></div><div class="ans"><b>是 → 用 Claude in Chrome／內建瀏覽器</b><small>電腦使用對瀏覽器只能看、不能點</small></div></div>
   <div class="down"><span>否</span></div>
-  <div class="q"><div class="ask"><span class="lab">問題 3</span>只是讀寫檔案內容嗎？</div><div class="arw"></div><div class="ans"><b>是 → 讓 Claude 直接讀檔處理</b><small>檔案放在已連接的資料夾，比開 App 一格格點快很多</small></div></div>
+  <div class="q"><div class="ask"><span class="lab">問題 3</span>有 CLI、API，或會固定重複做嗎？</div><div class="arw"></div><div class="ans"><b>是 → 寫成腳本</b><small>例：ogr2ogr、PyQGIS、Playwright。結果固定、可以版控、可以放進 CI</small></div></div>
+  <div class="down"><span>否</span></div>
+  <div class="q"><div class="ask"><span class="lab">問題 4</span>只是讀寫檔案內容嗎？</div><div class="arw"></div><div class="ans"><b>是 → 讓 Claude 直接讀檔處理</b><small>檔案放在已連接的資料夾，比開 App 一格格點快很多</small></div></div>
   <div class="down"><span>否，一定要在 App 畫面上操作</span></div>
-  <div class="q go"><div class="ask"><span class="lab">問題 4</span>需要桌面 App 的按鈕、範本、選單</div><div class="arw"></div><div class="ans"><b>用電腦使用</b><small>例：套公司範本、QGIS 匯出、模擬器測試</small></div></div>
+  <div class="q go"><div class="ask"><span class="lab">問題 5</span>需要桌面 App 的按鈕、範本、選單</div><div class="arw"></div><div class="ans"><b>用電腦使用</b><small>例：套公司範本、QGIS 匯出、模擬器測試</small></div></div>
 </div>
-<div class="redline"><div class="tape"></div><div class="t"><b>不管走到哪一步，這些都建議自己來</b>
+<div class="redline"><div class="tape"></div><div class="t"><b>不管走到哪一步，這些都建議自己來（細節見<a href="#safe" style="color:inherit">安全守則</a>）</b>
 <ul><li>正式環境、正式資料庫、客戶或政府機關的系統</li><li>畫面上有個資或機敏資料</li><li>輸入密碼、憑證 PIN 碼、付款資料</li></ul></div></div>
 </div></section>
 
@@ -229,11 +230,11 @@ p{margin:0 0 12px}
 <p class="lead">第 1 步由管理員處理，開放後會通知大家。同仁從第 2 步開始。</p>
 <div class="setup">
   <div class="st"><div class="pic"><div class="mini"><div class="path">Organization settings › Capabilities</div><div class="row">Chat and Cowork unified<span class="tg on"></span></div><div class="row">Computer use<span class="tg on"></span></div></div></div>
-    <div class="tx"><span class="who">管理員</span><h3>1 組織開啟</h3><p>打開「Chat and Cowork unified」，再到 Claude Desktop 區塊打開 Computer use。Team 方案打開後全組織都能用。</p></div></div>
+    <div class="tx"><span class="who">管理員</span><h3>1 組織開啟</h3><p>在組織設定打開「Chat and Cowork unified」（新版介面），再到 Claude Desktop 區塊打開 Computer use，全組織適用。可用 App access 設定封鎖清單或允許清單。關閉後約一小時才會生效到每台電腦。</p></div></div>
   <div class="st"><div class="pic"><div class="mini" style="text-align:center"><div style="font-size:28px;font-weight:700;line-height:1">↻</div><div style="margin-top:6px">Claude Desktop<br><b>已是最新版本</b></div></div></div>
     <div class="tx"><span class="who">每位同仁</span><h3>2 更新 Desktop</h3><p>到 claude.com/download 下載或更新。需要 macOS 14 以上或 Windows。</p></div></div>
   <div class="st"><div class="pic"><div class="mini"><div class="path">設定 › Capabilities › Computer use</div><div class="row">Enable computer use<span class="tg on"></span></div><div class="row">Unhide apps when Claude finishes<span class="tg on"></span></div><div class="row" style="color:var(--mute)">沒看到？改到 System › This computer</div></div></div>
-    <div class="tx"><span class="who">每位同仁</span><h3>3 打開開關</h3><p>到 Desktop 設定 › Capabilities 的 Computer use 區塊，打開 Enable computer use。部分版本放在 System › This computer。每台電腦、每個帳號要各開一次。</p></div></div>
+    <div class="tx"><span class="who">每位同仁</span><h3>3 打開開關</h3><p>在 Desktop 的設定裡打開 Enable computer use。每台電腦、每個帳號要各開一次。</p></div></div>
   <div class="st"><div class="pic"><div class="mini"><div class="path">系統設定 › 隱私權與安全性</div><div class="row">Accessibility：Claude<span class="tg on"></span></div><div class="row">Screen &amp; System Audio Recording：Claude<span class="tg on"></span></div></div></div>
     <div class="tx"><span class="who">Mac 使用者</span><h3>4 給系統權限</h3><p>Mac 要在「隱私權與安全性」允許 Claude 使用 Accessibility（輔助使用）和 Screen &amp; System Audio Recording（螢幕與系統錄音）。Windows 不用這步。</p></div></div>
 </div>
@@ -248,7 +249,7 @@ p{margin:0 0 12px}
 </dl>
 </div>
 <p style="margin-top:16px;font-size:15px"><span class="tag">說明</span> 設定名稱照官方英文介面列出，中文介面的字樣可能不同。</p>
-<p style="margin-top:8px;font-size:15px"><span class="tag">注意</span> 要在新版介面使用：輸入框下方沒有「Chat／Cowork」切換的就是新版。從舊的「Cowork」選項開的任務不支援電腦使用。也可以到設定 › Capabilities 最下方的 Advanced，看 Chat and Cowork unified 是否為 On。</p>
+<p style="margin-top:8px;font-size:15px"><span class="tag">注意</span> 電腦使用只能在新版介面使用。新版是對話和 Cowork 合併後的介面，輸入框下方沒有「Chat／Cowork」切換鈕，也可以到設定 › Capabilities 最下方的 Advanced，看 Chat and Cowork unified 是否為 On。從舊版「Cowork」選項開的任務不支援。</p>
 </div></section>
 
 <style>
@@ -286,7 +287,7 @@ kbd{font:13px "Hanken Grotesk",sans-serif;border:1px solid var(--line);border-bo
 <div class="notes">
   <div><b>允許一次，整段工作有效</b><p>允許某個 App 後，這次工作階段都有效；閒置 2 小時或最長 24 小時後失效，要再允許一次。</p></div>
   <div><b>隨時可以喊停</b><p>按對話框的停止鈕。Claude 全螢幕操作時，按 <kbd>Esc</kbd> 也能停。</p></div>
-  <div><b>macOS 15 以上在背景做</b><p>預設在背景視窗作業，你可以繼續用電腦；需要佔用整個螢幕前，它會先問。</p></div>
+  <div><b>macOS 15 以上在背景做</b><p>預設在背景視窗作業，你可以繼續用電腦；每個工作階段第一次需要全螢幕時，它會先問。</p></div>
   <div><b>電腦要醒著</b><p>電腦休眠或 Claude Desktop 關掉，工作就會中斷。</p></div>
 </div>
 </div>
@@ -313,9 +314,75 @@ kbd{font:13px "Hanken Grotesk",sans-serif;border:1px solid var(--line);border-bo
   <div class="tr full"><div class="lv"><span class="f"></span><span class="f"></span><span class="f"></span></div><h3>完整操作</h3><p class="can">看、點、輸入都可以</p><p class="ex">不屬於其他三類的大部分 App，例如 Word、Excel、PowerPoint</p></div>
   <div class="tr"><div class="lv"><span class="f"></span><span class="f"></span><span></span></div><h3>可點、不能打字</h3><p class="can">能點選和捲動，不能輸入</p><p class="ex">終端機、程式編輯器（如 VS Code）。點擊仍可能執行程式，要留意。</p></div>
   <div class="tr"><div class="lv"><span class="f"></span><span></span><span></span></div><h3>只能看</h3><p class="can">只截圖讀內容，不點不打字</p><p class="ex">瀏覽器，以及多數投資、交易、加密貨幣 App。網頁請改用 Claude in Chrome。</p></div>
-  <div class="tr"><div class="lv"><span></span><span></span><span></span></div><h3>預設封鎖</h3><p class="can">完全不能使用</p><p class="ex">部分音樂、影音串流、電子書 App。你也可以到設定 › Capabilities › Denied apps 自己加。</p></div>
+  <div class="tr"><div class="lv"><span></span><span></span><span></span></div><h3>不開放</h3><p class="can">完全不能使用</p><p class="ex">音樂、影音串流、電子書 App。你也可以到設定 › Capabilities › Denied apps 自己加；管理員也能替整個組織封鎖。</p></div>
 </div>
-<p style="margin-top:14px;font-size:15px;color:var(--mute)">實際分級以 Claude Desktop 跳出的權限說明為準。Team 方案的 Claude Code 也能用電腦使用：Mac 終端機需 Claude Code 2.1.336 以上，或用 Claude Desktop 的 Code 分頁（18.33141.0 以上，Mac、Windows 都可以）。</p>
+<p style="margin-top:14px;font-size:15px"><span class="tag">注意</span> 分級是看 App 本身。透過遠端桌面、VM 看到的畫面，封鎖清單管不到，裡面是什麼系統都可能被操作。</p>
+<p style="margin-top:8px;font-size:15px;color:var(--mute)">實際分級以 Claude Desktop 跳出的權限說明為準。Team 方案的 Claude Code 也能用電腦使用：Mac 終端機需 Claude Code 2.1.336 以上，或用 Claude Desktop 的 Code 分頁（18.33141.0 以上，Mac、Windows 都可以）。</p>
+</div></section>
+
+<style>
+.safe{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
+.sl{border-radius:12px;border:2px solid var(--ink);overflow:hidden;background:var(--bg)}
+.sl h3{padding:14px 16px 0}
+.sl ul{margin:0;padding:10px 16px 16px 2.2em;display:grid;gap:8px}
+.sl li{font-size:15px}
+.sl.do{border-color:var(--line)}
+@media(max-width:760px){.safe{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="safe"><div class="in">
+<h2>安全守則：Claude 看得到你螢幕上的一切</h2>
+<p class="lead">電腦使用和你的 App 之間沒有沙箱隔離。Claude 看到的畫面會變成截圖跟著對話保存；自動動作審查會看最新一張截圖，Anthropic 可能在審查紀錄中保留一份，依商業條款與資料處理附約處理。以下是建議的做法。</p>
+<div class="safe">
+  <div class="sl do"><h3>開始前和過程中</h3><ul>
+    <li>先關掉不相關的視窗，特別是有個資、機敏資料的檔案</li>
+    <li>開啟「勿擾」，避免 LINE、Outlook 的通知跳出來被截圖</li>
+    <li>第一次先交辦小任務，在旁邊看它怎麼做</li>
+    <li>指令沒有明確要求的寄信、送出表單，它會先跟你確認；但指令裡寫了「寄出」，它就可能直接寄。不想讓它直接做的，寫「先給我看」</li>
+    <li>覆蓋、刪除檔案這類動作，也請在指令裡寫明「先問我」</li>
+    <li>方向不對就按停止，或按 <kbd>Esc</kbd></li>
+    <li>不想讓它碰的 App，到設定 › Capabilities › Denied apps 加進去</li>
+  </ul></div>
+  <div class="sl"><div class="tape"></div><h3>建議不要交給它</h3><ul>
+    <li>正式環境、正式資料庫；要測試請用測試環境和測試帳號</li>
+    <li>客戶端、政府機關的系統畫面</li>
+    <li>密碼、自然人憑證 PIN 碼、付款資料，一律自己輸入</li>
+    <li>網路銀行、醫療等敏感 App</li>
+  </ul></div>
+</div>
+<div class="sl do" style="margin-top:18px"><h3>技術人員特別注意</h3><ul>
+  <li><b>提示注入</b>：畫面上的網頁、信件、別人傳的訊息，可能誘導 Claude 做出非預期的動作。系統會掃描、Claude 也被訓練成把畫面內容當資訊而不是指令，但不保證擋得住。操作外部來源內容時，指令範圍要收窄。</li>
+  <li><b>遠端桌面與 VM</b>：封鎖清單管不到遠端桌面、VM 裡的畫面。執行期間不要開正式機、Bastion 跳板或客戶主機的遠端連線。</li>
+  <li><b>剪貼簿</b>：從被封鎖 App 複製的文字，貼到允許的 App 後 Claude 讀得到。剪貼簿裡不要留密碼、金鑰、連線字串。</li>
+  <li><b>關閉有延遲</b>：管理員關閉功能後，約一小時才會生效到每台電腦，這段期間 Claude 仍看得到畫面。</li>
+</ul></div>
+<p style="margin-top:14px;font-size:14px;color:var(--mute)">Claude 本身被訓練成避開股票、加密貨幣交易這類高風險動作，也不輸入密碼和卡號，但這些防護不是百分之百，最後把關的還是人。</p>
+</div></section>
+
+<style>
+.pc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
+.pc>div{border-radius:12px;padding:18px;border:1px solid var(--line);background:var(--bg)}
+.pc .good{border:2px solid var(--ink)}
+.pc .say{margin:8px 0}
+.parts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:18px}
+.parts div{border-top:2px solid var(--ink);padding-top:8px;font-size:14px}
+.parts b{display:block;font-size:15px}
+@media(max-width:760px){.pc{grid-template-columns:minmax(0,1fr)}.parts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="band alt" id="prompt"><div class="in">
+<h2>指令怎麼寫：講清楚「做完長什麼樣子」</h2>
+<p class="lead">螢幕操作比較慢，指令越具體，來回確認越少。</p>
+<div class="pc">
+  <div><span class="tag">不夠清楚</span><div class="say">幫我整理一下報表。</div><p style="font-size:14px;color:var(--mute);margin:0">哪份報表？整理成什麼？存在哪？Claude 只能一直問，或自己猜。</p></div>
+  <div class="good"><span class="tag y">清楚</span><div class="say">打開桌面「11月維運」資料夾的 3 份月報，把可用率和事件數填進「維運彙整範本.xlsx」第 2 到 4 列，格式照範本不要改。抓不到的數字留空並告訴我。存檔前先截圖給我看。</div><button class="cp" type="button" data-c="打開桌面「11月維運」資料夾的 3 份月報，把可用率和事件數填進「維運彙整範本.xlsx」第 2 到 4 列，格式照範本不要改。抓不到的數字留空並告訴我。存檔前先截圖給我看。">複製這段</button></div>
+</div>
+<div class="parts">
+  <div><b>目標</b>要完成什麼事</div>
+  <div><b>位置</b>哪個 App、哪個檔案、哪個資料夾</div>
+  <div><b>規則</b>格式照範本、不要動哪些地方</div>
+  <div><b>完成標準</b>存成什麼檔名、放哪裡</div>
+  <div><b>不確定時</b>先停下來問，還是留空標記</div>
+  <div><b>檢查點</b>存檔、送出前先給你看</div>
+</div>
 </div></section>
 
 <style>
@@ -341,7 +408,7 @@ kbd{font:13px "Hanken Grotesk",sans-serif;border:1px solid var(--line);border-bo
 </style>
 <section class="band" id="cases"><div class="in">
 <h2>五個實例：照著改就能用</h2>
-<p class="lead">每個實例分三欄：你怎麼說、Claude 怎麼做、你拿到什麼。指令可以直接複製，換成自己的檔名。所有檔名和系統名稱都是示範情境。</p>
+<p class="lead">每個實例分三欄：你怎麼說、Claude 怎麼做、你拿到什麼。指令照上一節的寫法組成，可以直接複製，換成自己的檔名。所有檔名和系統名稱都是示範情境。</p>
 <div id="caseList"></div>
 </div></section>
 
@@ -370,107 +437,64 @@ kbd{font:13px "Hanken Grotesk",sans-serif;border:1px solid var(--line);border-bo
 .les div{border-top:2px solid var(--ink);padding-top:8px}
 .les b{display:block}
 .les p{margin:0;font-size:15px;color:var(--mute)}
+.layer{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.layer div{border:1px solid var(--line);border-radius:10px;padding:12px;font-size:14px;background:var(--bg)}
+.layer b{display:block;font-size:15px;margin:2px 0}
+.layer .who{font-size:12px;color:var(--mute)}
+.layer .cl{border-color:var(--ink);box-shadow:inset 4px 0 0 var(--y)}
+@media(max-width:700px){.layer{grid-template-columns:minmax(0,1fr)}}
 .tpl{margin-top:24px;background:var(--plane2);border-radius:12px;padding:18px}
 @media(max-width:900px){.f5{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:640px){.les{grid-template-columns:minmax(0,1fr)}.f5{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section class="band alt" id="script"><div class="in">
 <h2>進階：先寫成測試腳本，再請 Claude 照著做</h2>
-<p class="lead">步驟多、每一項都要留證據的工作，最適合先寫成腳本。每項寫清楚「操作」和「預期結果」，Claude 照順序操作、截圖、填實際結果，最後由人確認判定。適合 UAT 驗收、改版後的回歸測試、操作手冊逐步驗證。</p>
+<p class="lead">系統測試、使用者驗收（UAT）、改版後的回歸點測，這類工作步驟多、每一項都要留證據，適合先寫成測試腳本再交辦。腳本每一列寫清楚「要輸入什麼」和「預期看到什麼」，Claude 照順序操作、截圖、填實際結果，最後由人確認判定。</p>
 
 <div class="f5">
   <div><span class="who">人</span><b>1 寫腳本</b>編號、要輸入的原句、預期結果、中止條件</div>
   <div class="cl"><span class="who">Claude</span><b>2 逐項操作</b>在 App 輸入原句，等待回覆</div>
-  <div class="cl"><span class="who">Claude</span><b>3 截圖留證</b>每項擷取畫面；含網址、金鑰的畫面不存</div>
+  <div class="cl"><span class="who">Claude</span><b>3 截圖留證</b>每一項擷取畫面</div>
   <div class="cl"><span class="who">Claude</span><b>4 填實際結果</b>摘錄回覆，對照預期，填暫定判定</div>
-  <div><span class="who">人</span><b>5 確認判定</b>負責人確認後，整理成測試報告</div>
+  <div><span class="who">人</span><b>5 確認判定</b>對照截圖確認後，整理成測試報告</div>
 </div>
 
 <h3 style="margin-bottom:8px">腳本長這樣：每一列就是一個交辦單位</h3>
 <div class="scroll"><table class="rt">
 <thead><tr><th>編號</th><th>測試操作</th><th>預期結果</th><th>實際結果</th><th>判定</th></tr></thead>
 <tbody>
-<tr><td>A-1</td><td>輸入「記一下 週五交測試報告」</td><td>記為待辦，期限為本週五</td><td>回覆已記下待辦，期限週五</td><td><span class="ok2">通過</span></td></tr>
+<tr><td>A-1</td><td>在測試群組輸入「記一下 週五交測試報告」</td><td>記為待辦，期限為本週五</td><td>回覆已記下待辦，期限週五</td><td><span class="ok2">通過</span></td></tr>
 <tr><td>A-2</td><td>1 分鐘後輸入「這週有什麼行程」</td><td>列出「〔待辦〕交測試報告」</td><td>列出該待辦，第一次查詢即出現</td><td><span class="ok2">通過</span></td></tr>
-<tr><td>B-1</td><td>輸入「這個群組最近在討論什麼」</td><td>正常摘要，末尾附一行更新說明</td><td>正常摘要，末尾未附更新說明</td><td><span class="ng">失敗</span></td></tr>
+<tr><td>B-1</td><td>在測試群組輸入「這個群組最近在討論什麼」</td><td>正常摘要，最後附一行更新說明</td><td>正常摘要，但最後沒有附更新說明</td><td><span class="ng">失敗</span></td></tr>
 </tbody></table></div>
-<p style="font-size:13px;color:var(--mute);margin-top:6px">示範腳本，內容為虛構情境。失敗項目一樣照實記錄，再列入問題清單。</p>
+<p style="font-size:13px;color:var(--mute);margin-top:6px">示範腳本，受測系統是一個在聊天群組裡記待辦、回答問題的 AI 助理，內容為虛構情境。失敗的項目一樣照實記錄，再列入問題清單追蹤。</p>
+
+<h3 style="margin:26px 0 8px">電腦使用補的是最上層，不取代自動化測試</h3>
+<div class="layer">
+  <div><span class="who">程式自動化測試，可重跑、可放進 CI</span><b>單元測試・模擬測試・突變測試</b>驗證程式邏輯和防護是否正確</div>
+  <div class="cl"><span class="who">電腦使用照腳本代操作</span><b>實機端對端測試</b>驗證正式環境、真實畫面、跨系統串接</div>
+  <div><span class="who">人</span><b>確認判定、決定上線</b>Claude 填的結果只是暫定</div>
+</div>
+<p style="font-size:13px;color:var(--mute);margin-top:6px">程式邏輯靠自動化測試把關，電腦使用負責程式測不到的那一段。</p>
 
 <h3 style="margin-top:26px">寫腳本的八個原則</h3>
 <div class="les">
-  <div><b>操作欄寫原句</b><p>腳本寫的是要輸入的那句話，Claude 照字輸入，結果才能重現。</p></div>
+  <div><b>操作寫原句，預期寫條件</b><p>輸入固定，結果才能比較。受測系統本身用到 AI 時，同一句話的回覆每次不同，預期結果要寫成可檢查的條件（例如「期限為本週五」），不要寫整段原文。</p></div>
   <div><b>先寫中止條件</b><p>例如「3 分鐘內完全沒有回應，連續兩次就停」，Claude 才知道什麼時候該停下來回報。</p></div>
-  <div><b>鑰匙類資料本人操作</b><p>密碼、金鑰、可存取資料的分享連結，腳本規定執行者不得代貼，由負責人本人輸入。</p></div>
-  <div><b>秘密上了畫面就要重設</b><p>含網址、金鑰的畫面不存檔。機密如果曾完整出現在畫面上，測試後重新產生。</p></div>
-  <div><b>電腦要保持解鎖</b><p>畫面鎖定後 Claude 就無法截圖和操作，送出的項目也無法確認結果。測試期間要有人在電腦旁。</p></div>
-  <div><b>用測試資料，不碰正式資料</b><p>另建測試用的帳號、群組、行事曆；會影響正式資料的項目，在腳本裡標明不測。</p></div>
-  <div><b>先告知，後清理</b><p>測試群組先公告「AI 自動測試中」，測完依腳本清理測試資料、改回原設定。</p></div>
-  <div><b>做不到的標清楚</b><p>缺少帳號或必須本人操作的項目，改用模擬補測並標「通過（模擬）」，不和實機通過混在一起。</p></div>
+  <div><b>鑰匙類資料由本人輸入</b><p>密碼、金鑰、能直接存取資料的分享連結，腳本規定執行者不得代貼，由負責人本人輸入。</p></div>
+  <div><b>秘密不能出現在畫面上</b><p>Claude 看到的畫面都會變成截圖存進對話，報告不放截圖也擋不住。機密如果曾完整出現在畫面上，測試後要重新產生。</p></div>
+  <div><b>畫面鎖定就停</b><p>螢幕一鎖定，Claude 就無法截圖和操作，送出的項目也無法確認結果。長任務請安排在人在座位時跑，不要為此關掉螢幕自動鎖定。</p></div>
+  <div><b>每一項都要有佐證</b><p>實際結果是 Claude 填的，人判定前要對照截圖。沒有截圖佐證的項目，判定欄要註明原因，不能只寫「符合預期」。</p></div>
+  <div><b>用測試資料，測完清理</b><p>另建測試用的帳號、群組、行事曆；會影響正式資料的項目，在腳本裡標明不測。測試群組先公告「AI 自動測試中」，測完清理測試資料、改回原設定。</p></div>
+  <div><b>做不到的標清楚</b><p>缺少帳號或必須本人操作的項目，改用程式模擬驗證並標「通過（模擬）」，不和實機通過混在一起。</p></div>
 </div>
 
 <div class="tpl">
-<h3 style="margin-bottom:8px">交辦範本：照腳本執行</h3>
-<div class="say">請依我提供的測試腳本逐項執行。每一項：在受測的桌面 App 輸入「測試操作」欄的原句，等待回覆最多 3 分鐘，截圖，把回覆重點填入「實際結果」，和「預期結果」比對後填暫定判定（通過、部分通過、失敗）。需要密碼、連結或金鑰的項目不要代為輸入，標記「需本人操作」後跳過。畫面出現網址或金鑰時不要保存截圖。連續兩次 3 分鐘沒有回應就停下來通知我。全部做完後整理成結果表給我確認。</div>
-<button class="cp" type="button" data-c="請依我提供的測試腳本逐項執行。每一項：在受測的桌面 App 輸入「測試操作」欄的原句，等待回覆最多 3 分鐘，截圖，把回覆重點填入「實際結果」，和「預期結果」比對後填暫定判定（通過、部分通過、失敗）。需要密碼、連結或金鑰的項目不要代為輸入，標記「需本人操作」後跳過。畫面出現網址或金鑰時不要保存截圖。連續兩次 3 分鐘沒有回應就停下來通知我。全部做完後整理成結果表給我確認。">複製範本</button>
+<h3 style="margin-bottom:8px">交辦範本：照測試腳本執行</h3>
+<div class="say">請依我提供的測試腳本逐項執行。每一項：在受測的桌面 App 輸入「測試操作」欄的原句，等待回覆最多 3 分鐘，截圖，把回覆重點填入「實際結果」，和「預期結果」比對後填暫定判定（通過、部分通過、失敗）。預期結果只核對列出的條件，不要求回覆文字完全相同。需要密碼、連結或金鑰的項目不要代為輸入，標記「需本人操作」後跳過。畫面一旦出現網址或金鑰，立刻停下來通知我。每項都要有截圖佐證，沒有截圖的在判定欄註明「無佐證」。連續兩次 3 分鐘沒有回應就停下來通知我。全部做完後整理成結果表給我確認。</div>
+<button class="cp" type="button" data-c="請依我提供的測試腳本逐項執行。每一項：在受測的桌面 App 輸入「測試操作」欄的原句，等待回覆最多 3 分鐘，截圖，把回覆重點填入「實際結果」，和「預期結果」比對後填暫定判定（通過、部分通過、失敗）。預期結果只核對列出的條件，不要求回覆文字完全相同。需要密碼、連結或金鑰的項目不要代為輸入，標記「需本人操作」後跳過。畫面一旦出現網址或金鑰，立刻停下來通知我。每項都要有截圖佐證，沒有截圖的在判定欄註明「無佐證」。連續兩次 3 分鐘沒有回應就停下來通知我。全部做完後整理成結果表給我確認。">複製範本</button>
 <p style="font-size:14px;color:var(--mute);margin:10px 0 0">把「受測的桌面 App」換成實際的 App 名稱即可。</p>
 </div>
-</div></section>
-
-<style>
-.pc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
-.pc>div{border-radius:12px;padding:18px;border:1px solid var(--line);background:var(--bg)}
-.pc .good{border:2px solid var(--ink)}
-.pc .say{margin:8px 0}
-.parts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:18px}
-.parts div{border-top:2px solid var(--ink);padding-top:8px;font-size:14px}
-.parts b{display:block;font-size:15px}
-@media(max-width:760px){.pc{grid-template-columns:minmax(0,1fr)}.parts{grid-template-columns:repeat(2,minmax(0,1fr))}}
-</style>
-<section class="band" id="prompt"><div class="in">
-<h2>指令怎麼寫：講清楚「做完長什麼樣子」</h2>
-<p class="lead">螢幕操作比較慢，指令越具體，來回確認越少。</p>
-<div class="pc">
-  <div><span class="tag">不夠清楚</span><div class="say">幫我整理一下報表。</div><p style="font-size:14px;color:var(--mute);margin:0">哪份報表？整理成什麼？存在哪？Claude 只能一直問，或自己猜。</p></div>
-  <div class="good"><span class="tag y">清楚</span><div class="say">打開桌面「11月維運」資料夾的 3 份月報，把可用率和事件數填進「維運彙整範本.xlsx」第 2 到 4 列，格式照範本不要改。抓不到的數字留空並告訴我。存檔前先截圖給我看。</div><button class="cp" type="button" data-c="打開桌面「11月維運」資料夾的 3 份月報，把可用率和事件數填進「維運彙整範本.xlsx」第 2 到 4 列，格式照範本不要改。抓不到的數字留空並告訴我。存檔前先截圖給我看。">複製這段</button></div>
-</div>
-<div class="parts">
-  <div><b>目標</b>要完成什麼事</div>
-  <div><b>位置</b>哪個 App、哪個檔案、哪個資料夾</div>
-  <div><b>規則</b>格式照範本、不要動哪些地方</div>
-  <div><b>完成標準</b>存成什麼檔名、放哪裡</div>
-  <div><b>不確定時</b>先停下來問，還是留空標記</div>
-  <div><b>檢查點</b>存檔、送出前先給你看</div>
-</div>
-</div></section>
-
-<style>
-.safe{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
-.sl{border-radius:12px;border:2px solid var(--ink);overflow:hidden;background:var(--bg)}
-.sl h3{padding:14px 16px 0}
-.sl ul{margin:0;padding:10px 16px 16px 2.2em;display:grid;gap:8px}
-.sl li{font-size:15px}
-.sl.do{border-color:var(--line)}
-@media(max-width:760px){.safe{grid-template-columns:minmax(0,1fr)}}
-</style>
-<section class="band alt" id="safe"><div class="in">
-<h2>安全守則：Claude 看得到你螢幕上的一切</h2>
-<p class="lead">電腦使用和你的 App 之間沒有沙箱隔離，截圖也會跟著對話保存。以下是建議的做法。</p>
-<div class="safe">
-  <div class="sl do"><h3>開始前和過程中</h3><ul>
-    <li>先關掉不相關的視窗，特別是有個資、機敏資料的檔案</li>
-    <li>第一次先交辦小任務，在旁邊看它怎麼做</li>
-    <li>寄信、送出表單前，它會先跟你確認，看清楚再回答；覆蓋、刪除檔案這類動作，請在指令裡寫明「先問我」</li>
-    <li>方向不對就按停止，或按 <kbd>Esc</kbd></li>
-    <li>不想讓它碰的 App，到設定 › Capabilities › Denied apps 加進去</li>
-  </ul></div>
-  <div class="sl"><div class="tape"></div><h3>建議不要交給它</h3><ul>
-    <li>正式環境、正式資料庫；要測試請用測試環境和測試帳號</li>
-    <li>客戶端、政府機關的系統畫面</li>
-    <li>密碼、自然人憑證 PIN 碼、付款資料，一律自己輸入</li>
-    <li>網路銀行、醫療等敏感 App</li>
-  </ul></div>
-</div>
-<p style="margin-top:14px;font-size:14px;color:var(--mute)">Claude 本身被訓練成避開高風險動作、不輸入密碼，但官方也說明這些防護不是百分之百，最後把關的還是人。</p>
 </div></section>
 
 <style>
@@ -490,10 +514,11 @@ kbd{font:13px "Hanken Grotesk",sans-serif;border:1px solid var(--line);border-bo
   <details><summary>可以用網頁版或手機交辦嗎？</summary><p>可以下指令，但實際動手的是開著 Claude Desktop 的那台電腦，而且組織要打開 Computer access 設定。</p></details>
   <details><summary>做到一半失敗了怎麼辦？</summary><p>複雜的多步驟工作偶爾要重試。把大任務拆成幾個小步驟，每步完成先確認，成功率會高很多。</p></details>
   <details><summary>Standard 席位可以用嗎？</summary><p>可以。Team 方案是管理員替整個組織一起開，官方說明沒有區分席位。螢幕操作每一步都要截圖判斷，步驟多的任務會用掉較多用量。</p></details>
+  <details><summary>和 Playwright、Appium 這類自動化測試差在哪？</summary><p>自動化腳本結果固定、可以重跑、可以放進 CI，但要先寫程式。電腦使用不用寫程式、能跨 App，但比較慢，同樣的指令每次的操作路徑可能不同，結果要人確認。每次發版都要跑的用腳本，一次性、探索式或真實環境的端對端操作用電腦使用。</p></details>
   <details><summary>內部系統可以讓它操作嗎？</summary><p>只要畫面出現在你的電腦上，Claude 就看得到，而且不限於已連接的資料夾。官方建議不要授權政府、銀行、醫療等敏感 App；客戶或正式環境的系統，也建議不要。真的有需要，先跟主管討論。</p></details>
 </div>
 <div class="src">
-<p style="margin:0 0 4px">內容依 2026 年 12 月 7 日的官方說明整理，設定畫面對照 12 月 8 日的 Windows 版 Claude Desktop。電腦使用在 Team 方案還是 beta，設定位置、限制可能會變動。</p>
+<p style="margin:0 0 4px">內容依 2026 年 12 月 9 日的官方說明整理，設定畫面對照 12 月 8 日的 Windows 版 Claude Desktop。電腦使用在 Team 方案還是 beta，設定位置、限制可能會變動。</p>
 資料來源：<a href="https://support.claude.com/en/articles/18483812-set-up-computer-use-for-team-and-enterprise-plans">Set up computer use for Team and Enterprise plans</a>、<a href="https://support.claude.com/en/articles/14128542-let-claude-use-your-computer-in-cowork">Let Claude use your computer</a>、<a href="https://claude.com/changelog/computer-use-beta-team-enterprise">Computer use in beta for Team and Enterprise</a>
 </div>
 </div></section>
@@ -503,7 +528,7 @@ kbd{font:13px "Hanken Grotesk",sans-serif;border:1px solid var(--line);border-bo
 const cur='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 2l17 9-7.5 1.8L9 20z" fill="#ffe600" stroke="#111" stroke-width="1.6" stroke-linejoin="round"/></svg>';
 const cases=[
  {t:'套公司 Word 範本、轉 PDF',app:'Word',when:'會議紀錄、週報內容已經寫好，只差套範本和排版',
-  say:'把桌面「週會紀錄.docx」套用「公司會議紀錄範本.dotx」的標題和內文樣式，更新目錄，另存 PDF 到同一個資料夾。有表格超出頁面就改成橫向頁，並告訴我改了哪幾頁。',
+  say:'把桌面「週會紀錄.docx」套用「公司會議紀錄範本.dotx」的標題和內文樣式，更新目錄，另存 PDF 到同一個資料夾，有同名檔案先問我。有表格超出頁面就改成橫向頁，並告訴我改了哪幾頁。',
   fr:[['開範本',2,0],['逐段套樣式',3,1],['更新目錄、轉 PDF',2,1]],
   do:['開啟範本，記下樣式名稱','逐段套用標題、內文、表格樣式','更新目錄，處理超寬表格','另存 PDF，回報頁數和調整處'],
   get:'排版一致的 Word 和 PDF',save:'不用自己一段段點樣式、對目錄'},
@@ -512,18 +537,18 @@ const cases=[
   fr:[['開 3 份月報',2,0],['抄可用率、事件數',3,1],['填入範本、截圖',2,1]],
   do:['逐一開啟月報，找到指定欄位','切到彙整範本，填入對應儲存格','檢查公式結果是否正常','截圖給你確認後才存檔'],
   get:'填好的彙整表＋缺漏清單',save:'免去三個視窗來回複製貼上'},
- {t:'QGIS 圖層檢查與匯出',app:'QGIS',when:'GIS 桌面軟體沒有連接器，又要照固定步驟操作',
-  say:'打開桌面「示範專案_測試.qgz」專案，把「行政區界」圖層匯出成 GeoJSON，座標系統用 EPSG:3826，存到「匯出」資料夾。匯出前先開屬性表，看「代碼」欄位有沒有空值，有的話列出來。',
+ {t:'QGIS 圖層檢查與匯出',app:'QGIS',when:'臨時要檢查一份圖資，順便照步驟匯出',
+  say:'打開桌面「示範專案_測試.qgz」專案，把「行政區界」圖層匯出成 GeoPackage，座標系統用 EPSG:3826（TWD97 TM2），存到「匯出」資料夾。匯出前先開屬性表，看「代碼」欄位有沒有 NULL 或空字串，有的話列出來。',
   fr:[['開專案、選圖層',2,0],['檢查屬性表',3,1],['設定座標、匯出',2,1]],
-  do:['開啟專案，在圖層面板找到指定圖層','開屬性表，篩出空值並記下來','右鍵匯出，設定格式與座標系統','回報匯出路徑與空值清單'],
-  get:'GeoJSON 檔＋資料品質問題清單',save:'免查選單位置，空值也順便檢查'},
- {t:'在模擬器測試自己開發的 App',app:'Android 模擬器',when:'測試環境的 App 要逐頁點一遍，確認流程沒有壞',
-  say:'Android 模擬器裡已經用測試帳號登入「巡檢 App」測試版。請依序點：首頁 → 巡查清單 → 第一筆 → 上傳照片 → 返回。每一步截圖，記下載入超過 3 秒或畫面跑版的地方，最後整理成表格。',
+  do:['開啟專案，在圖層面板找到指定圖層','開屬性表，篩出 NULL 與空字串並記下來','匯出圖層，設定格式與座標系統','回報匯出路徑與空值清單'],
+  get:'GeoPackage 檔＋資料品質問題清單',save:'免查選單位置，空值也順便檢查',note:'每月固定要做的話，改寫成 ogr2ogr 或 PyQGIS 腳本，結果固定也能重跑。GeoJSON 依 RFC 7946 應使用 WGS84（EPSG:4326），要保留 TWD97 請用 GeoPackage 或 Shapefile。'},
+ {t:'在模擬器點測自己開發的 App',app:'Android 模擬器',when:'測試版 App 改版後，要逐頁點一遍確認主要流程沒壞',
+  say:'Android 模擬器裡已經用測試帳號登入「巡檢 App」測試版。請依序點：首頁 → 巡查清單 → 第一筆 → 上傳照片 → 返回。每一步截圖，記下錯誤訊息、畫面跑版、載入明顯變慢的地方，最後整理成表格。',
   fr:[['依序點各頁',2,0],['逐步截圖',3,1],['整理異常表',2,1]],
-  do:['在模擬器依指定順序點選','每頁截圖並觀察載入與版面','遇到錯誤訊息記下畫面','整理成「步驟、狀況、截圖」表格'],
-  get:'冒煙測試紀錄與異常清單',save:'改版後的回歸點測可以交出去'},
+  do:['在模擬器依指定順序點選','每頁截圖並觀察版面與錯誤訊息','遇到錯誤訊息記下畫面','整理成「步驟、狀況、截圖」表格'],
+  get:'冒煙測試紀錄與異常清單',save:'改版後的手動點測可以交出去',note:'這是目測的冒煙測試，不是效能測試；要量測時間請用 Android Studio Profiler 或程式內計時。每次發版都要跑的回歸測試，建議寫成 Espresso 或 Appium 腳本放進 CI。'},
  {t:'人不在電腦前，用手機交辦',app:'手機 → 公司電腦',when:'開會或外出時，需要公司電腦上的檔案或 App',
-  say:'（在手機 Claude App）請在我公司電腦上，把「D 槽／專案文件／測試計畫書_v3.docx」轉成 PDF，放到同一個資料夾，完成後告訴我檔名和頁數。',
+  say:'（在手機 Claude App）請在我公司電腦上，把「D:\\專案文件\\測試計畫書_v3.docx」轉成 PDF，放到同一個資料夾，完成後告訴我檔名和頁數。',
   fr:[['手機下指令',2,0],['公司電腦執行',3,1],['回報結果',2,1]],
   do:['透過已連線的公司電腦開啟檔案','在 Word 另存 PDF','確認檔案已產生','在手機上回報檔名與頁數'],
   get:'檔案在公司電腦上準備好',save:'不用等回到座位才處理',note:'需組織打開 Computer access，且公司電腦醒著、Claude Desktop 開著。'}
